@@ -1,5 +1,6 @@
 <launch>
     <!-- Start navigation -->
+    <!-- rostopic info /people_tracker/marker_array -->
     <include file="$(find people_tracker_tc)/launch/people_tracker_custom.launch" >
         <arg name="load_params_from_file" value="true" />
         
@@ -25,6 +26,8 @@
         <arg name="people_image" value="/mdl_people_tracker/image" />
         <arg name="people_markers" value="/mdl_people_tracker/marker_array" />
         <arg name="people_poses" value="/mdl_people_tracker/pose_array" />
+        
+        <arg name="bayes_people_param_file" default="$(find people_tracker_tc)/config/detectors.yaml" />
         
         <arg name="tf_target_frame" value="/base_link" />
     
