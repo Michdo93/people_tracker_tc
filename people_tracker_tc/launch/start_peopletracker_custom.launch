@@ -26,7 +26,7 @@
         <arg name="people_markers" value="/mdl_people_tracker/marker_array" />
         <arg name="people_poses" value="/mdl_people_tracker/pose_array" />
         
-        <arg name="tf_target_frame" value="" />
+        <arg name="tf_target_frame" value="/base_link" />
     
         <arg name="machine" value="localhost" />
         <arg name="user" value="" />

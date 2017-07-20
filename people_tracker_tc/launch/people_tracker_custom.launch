@@ -27,6 +27,23 @@
 
     <arg name="machine" default="localhost" />
     <arg name="user" default="" />
+    
+    <arg name="log" default="false" />
+    <arg name="manager_topic" default="" />
+    
+    <arg name="tracker_filter_positions" default="/people_tracker_filter/positions" />
+    
+    <arg name="tracker_filter_pose" default="/people_tracker_filter/pose" />
+    <arg name="tracker_filter_pose_array" default="/people_tracker_filter/pose_array" />
+    <arg name="tracker_filter_people" default="/people_tracker_filter/people" />
+    <arg name="tracker_filter_marker" default="/people_tracker_filter/marker_array" />
+    
+    <arg name="bayes_people_param_file" default="$(find bayes_people_tracker)/config/detectors.yaml" />
+    <arg name="bayes_people_positions" default="/people_tracker/positions" />
+    <arg name="bayes_people_pose" default="/people_tracker/pose" />
+    <arg name="bayes_people_pose_array" default="/people_tracker/pose_array" />
+    <arg name="bayes_people_people" default="/people_tracker/people" />
+    <arg name="bayes_people_marker" default="/people_tracker/marker_array" />
 
     <machine name="$(arg machine)" address="$(arg machine)" env-loader="$(optenv ROS_ENV_LOADER )" user="$(arg user)" default="true"/>
 
@@ -90,11 +107,38 @@
         <arg name="target_frame" value="$(arg tf_target_frame)"/>
     </include>
     
+    <!-- Leg Detector -->
     <node pkg="leg_detector" type="leg_detector" name="leg_detector" args="scan:=$(arg scan) $(find leg_detector)/config/trained_leg_detector.yaml" respawn="true" output="screen">
         <param name="fixed_frame" type="string" value="odom" />
     </node>
     
     
+    <!-- People Tracker -->
+    <include file="$(find bayes_people_tracker)/launch/people_tracker.launch">
+        <arg name="machine" value="$(arg machine)"/>
+        <arg name="user" value="$(arg user)"/>
+        <arg name="param_file" value="$(arg bayes_people_param_file)"/>
+        <arg name="target_frame" value="$(arg tf_target_frame)"/>
+        <arg name="positions" value="$(arg bayes_people_positions)"/>
+        <arg name="pose" value="$(arg bayes_people_pose)"/>
+        <arg name="pose_array" value="$(arg bayes_people_pose_array)"/>
+        <arg name="people" value="$(arg bayes_people_people)"/>
+        <arg name="marker" value="$(arg bayes_people_marker)"/>
+    </include>
+    
+    <!-- To PoseArray -->
+    <include file="$(find detector_msg_to_pose_array)/launch/to_pose_array.launch">
+        <arg name="machine" value="$(arg machine)"/>
+        <arg name="user" value="$(arg user)"/>
+    </include>
     
     
+   <!-- Logging -->
+    <include file="$(find bayes_people_tracker_logging)/launch/logging.launch">
+        <arg name="machine" value="$(arg machine)"/>
+        <arg name="user" value="$(arg user)"/>
+        <arg name="log" value="$(arg log)"/>
+        <arg name="manager_topic" value="$(arg manager_topic)"/>
+        <arg name="positions" value="$(arg tracker_filter_positions)"/>
+    </include>
 </launch> 
