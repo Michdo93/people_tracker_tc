@@ -12,6 +12,7 @@
     <!-- Launch the standing person and activate the movement if it and tf publish -->
     <include file="$(find person_sim)/launch/init_standing_person.launch">
         <arg name="x" default="-2.0" />
+        <arg name="yaw" default="3.14" />
     </include>
     
     <!-- Start navigation -->
