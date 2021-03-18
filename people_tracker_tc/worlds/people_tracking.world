@@ -21,6 +21,12 @@
       <cast_shadows>0</cast_shadows>
       <direction>0 0 -1</direction>
     </light>
+
+    <include>
+      <uri>model://naokoeye</uri>
+      <name>naokoeye</name>
+      <pose>-2.0 0.0 0.0 0 0 3.14</pose>
+    </include>
     
   </world>
 </sdf>
